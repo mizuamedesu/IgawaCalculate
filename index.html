@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>井川ハイツ計算機</title>
+  <meta property="og:title" content="井川ハイツ計算機">
+  <meta property="og:description" content="あなたの買い物は何井川ハイツ分？">
+  <meta property="og:image" content="https://igawa.mizuame.app/image/10.0.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 1.5rem;
+    }
+    input {
+      font-size: 1rem;
+      padding: 8px;
+      width: 150px;
+    }
+    button {
+      font-size: 1rem;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin: 20px 0;
+      font-size: 1.2rem;
+    }
+    #tweet-btn {
+      display: none;
+      background: #1da1f2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>井川ハイツ計算機</h1>
+  <div>
+    <input type="number" id="amount" placeholder="金額（円）">
+    <button id="calc-btn">計算</button>
+  </div>
+  <div id="result"></div>
+  <button id="tweet-btn">ツイートする</button>
+
+  <script>
+    // ホスティング先のURLに変更してください
+    const BASE_URL = 'https://igawa.mizuame.app';
+    const IGAWA_PRICE = 20000;
+    let igawaCount = 0;
+    let resultPage = '';
+
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('amount').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') calculate();
+    });
+
+    function calculate() {
+      const amount = parseInt(document.getElementById('amount').value, 10);
+      if (isNaN(amount) || amount <= 0) {
+        document.getElementById('result').textContent = '金額を入力してください';
+        document.getElementById('tweet-btn').style.display = 'none';
+        return;
+      }
+      const raw = amount / IGAWA_PRICE;
+      if (raw > 100) {
+        igawaCount = '100以上';
+        resultPage = `${BASE_URL}/result/over100.html`;
+      } else {
+        igawaCount = raw.toFixed(1);
+        resultPage = `${BASE_URL}/result/${igawaCount}.html`;
+      }
+      document.getElementById('result').textContent = `${igawaCount} 井川ハイツ分の買い物です`;
+      document.getElementById('tweet-btn').style.display = 'inline-block';
+    }
+
+    document.getElementById('tweet-btn').addEventListener('click', () => {
+      const text = `私は${igawaCount}井川ハイツ分の買い物をしてしまいました...\n\n#井川ハイツ #井川ハイツ計算機\n${resultPage}`;
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
