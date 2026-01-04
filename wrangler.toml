@@ -1,0 +1,2 @@
+name = "igawa-calculate"
+pages_build_output_dir = "./public"

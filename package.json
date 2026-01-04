@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rm -rf public && mkdir public && cp index.html public/ && cp -r image public/ && cp -r result public/",
+    "deploy": "npm run build && wrangler pages deploy public --project-name=igawa-calculate"
   },
   "repository": {
     "type": "git",
@@ -20,5 +21,8 @@
   "homepage": "https://github.com/mizuamedesu/IgawaCalculate#readme",
   "dependencies": {
     "canvas": "^3.2.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
   }
 }
